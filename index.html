@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Emmanuel Ojike: SOC Analyst, Digital Forensics graduate student, and AI safety researcher based in Bronx, NY." />
+  <meta name="theme-color" content="#06080c" />
+  <title>Emmanuel Ojike | SOC Analyst & Digital Forensics</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      --bg: #06080c;
+      --bg-elevated: #0b1118;
+      --text: #e9eef5;
+      --muted: #96a3b8;
+      --faint: #5f6b7c;
+
+      --copper: #d9a45c;
+      --copper-soft: rgba(217, 164, 92, 0.14);
+      --steel: #7aa7f7;
+      --steel-soft: rgba(122, 167, 247, 0.12);
+      --mint: #62e6cf;
+      --mint-soft: rgba(98, 230, 207, 0.1);
+
+      --glass-bg: linear-gradient(
+        150deg,
+        rgba(255, 255, 255, 0.075),
+        rgba(255, 255, 255, 0.022) 46%,
+        rgba(255, 255, 255, 0.04)
+      );
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+        0 30px 80px rgba(0, 0, 0, 0.5);
+
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 11px;
+
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.62;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    ::selection {
+      background: rgba(217, 164, 92, 0.35);
+      color: #fff;
+    }
+
+    /* ---------- Background ---------- */
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 20%, black, transparent 75%);
+      -webkit-mask-image: radial-gradient(circle at 50% 20%, black, transparent 75%);
+    }
+
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background:
+        radial-gradient(1100px 720px at 18% -8%, rgba(122, 167, 247, 0.12), transparent 62%),
+        radial-gradient(900px 620px at 92% 12%, rgba(217, 164, 92, 0.1), transparent 58%),
+        radial-gradient(1000px 780px at 50% 112%, rgba(98, 230, 207, 0.07), transparent 62%),
+        linear-gradient(180deg, #06080c 0%, #080d13 55%, #06080c 100%);
+    }
+
+    .aurora span {
+      position: absolute;
+      display: block;
+      border-radius: 999px;
+      filter: blur(90px);
+      opacity: 0.5;
+      animation: drift 20s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .aurora span:nth-child(1) {
+      width: 440px;
+      height: 440px;
+      left: -140px;
+      top: 8%;
+      background: rgba(122, 167, 247, 0.2);
+    }
+
+    .aurora span:nth-child(2) {
+      width: 400px;
+      height: 400px;
+      right: -120px;
+      top: 34%;
+      background: rgba(217, 164, 92, 0.17);
+      animation-delay: -7s;
+    }
+
+    .aurora span:nth-child(3) {
+      width: 480px;
+      height: 480px;
+      left: 36%;
+      bottom: -200px;
+      background: rgba(98, 230, 207, 0.13);
+      animation-delay: -12s;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.028;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    }
+
+    .cursor-glow {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 0;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(122, 167, 247, 0.07), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      will-change: transform;
+    }
+
+    @media (pointer: fine) {
+      .cursor-glow {
+        opacity: 1;
+      }
+    }
+
+    /* ---------- Glass ---------- */
+
+    .glass {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      background: var(--glass-bg);
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      backdrop-filter: blur(24px) saturate(155%);
+    }
+
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+      padding: 1px;
+      pointer-events: none;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.34),
+        rgba(255, 255, 255, 0.015) 28%,
+        rgba(217, 164, 92, 0.22) 68%,
+        rgba(122, 167, 247, 0.22)
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .glass::after {
+      content: "";
+      position: absolute;
+      inset: -45% -10% auto;
+      z-index: 0;
+      height: 65%;
+      pointer-events: none;
+      transform: rotate(-5deg);
+      background: radial-gradient(
+        ellipse at 35% 0%,
+        rgba(255, 255, 255, 0.11),
+        transparent 62%
+      );
+    }
+
+    .glass > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---------- Layout ---------- */
+
+    .page {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      padding: 0 0 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      padding: 96px 0 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--copper);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--copper), transparent);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Sora", "Inter", sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+    }
+
+    h2 {
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      letter-spacing: -0.025em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .section-intro {
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.72;
+      margin-bottom: 36px;
+    }
+
+    /* ---------- Nav ---------- */
+
+    .nav-wrap {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+
+    .nav {
+      width: min(var(--max), 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 14px 12px 20px;
+      border-radius: 999px;
+      pointer-events: auto;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.07),
+        rgba(255, 255, 255, 0.022)
+      );
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      backdrop-filter: blur(26px) saturate(170%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 18px 50px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Sora", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: #0a0d12;
+      background: linear-gradient(135deg, var(--copper), #f0d3a0 55%, var(--steel));
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      box-shadow: 0 0 24px rgba(217, 164, 92, 0.22);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      color: #10141a;
+      background: linear-gradient(135deg, var(--copper), #efcd98);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 24px rgba(217, 164, 92, 0.22);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(217, 164, 92, 0.3);
+    }
+
+    @media (max-width: 840px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav {
+        padding: 10px 12px 10px 16px;
+      }
+    }
+
+    /* ---------- Hero ---------- */
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 48px;
+      padding-top: 132px;
+      padding-bottom: 50px;
+    }
+
+    .hero-copy {
+      max-width: 740px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 26px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(98, 230, 207, 0.2);
+      background: rgba(98, 230, 207, 0.055);
+      color: #b8f5e9;
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 12px rgba(98, 230, 207, 0.9);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.6rem, 9.2vw, 7.6rem);
+      line-height: 0.9;
+      letter-spacing: -0.065em;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: transparent;
+      background: linear-gradient(100deg, #f3e2c2 0%, var(--copper) 32%, var(--steel) 70%, #d9e7ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title .sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--faint);
+    }
+
+    .hero-summary {
+      max-width: 630px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.78;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      color: #10141a;
+      background: linear-gradient(135deg, var(--copper), #efcd98);
+      box-shadow: 0 8px 30px rgba(217, 164, 92, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 38px rgba(217, 164, 92, 0.3);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      color: var(--faint);
+      font-size: 0.76rem;
+    }
+
+    .hero-meta a {
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .hero-meta a:hover {
+      color: var(--text);
+    }
+
+    /* Signal panel */
+
+    .signal-panel {
+      padding: 26px;
+      border-radius: var(--radius-xl);
+      min-height: 450px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .signal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .signal-label {
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .signal-badge {
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 164, 92, 0.2);
+      background: var(--copper-soft);
+      color: #f0d5aa;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+    }
+
+    .signal-ring {
+      position: relative;
+      width: min(230px, 100%);
+      aspect-ratio: 1;
+      margin: 0 auto 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background:
+        conic-gradient(
+          from 210deg,
+          rgba(98, 230, 207, 0.9),
+          rgba(122, 167, 247, 0.35) 28%,
+          rgba(255, 255, 255, 0.06) 52%,
+          rgba(217, 164, 92, 0.75) 78%,
+          rgba(98, 230, 207, 0.9)
+        );
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+        0 0 60px rgba(98, 230, 207, 0.1);
+    }
+
+    .signal-ring::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      background: #080d12;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .signal-ring::after {
+      content: "";
+      position: absolute;
+      inset: 30px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+
+    .signal-center {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .signal-center strong {
+      display: block;
+      font-family: "Sora", sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: -0.04em;
+    }
+
+    .signal-center span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      padding: 14px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      background: rgba(255, 255, 255, 0.022);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Sora", sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+      color: #f2e8d8;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 4px;
+      color: var(--faint);
+      font-size: 0.62rem;
+      line-height: 1.35;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 142px;
+      }
+
+      .signal-panel {
+        min-height: auto;
+        max-width: 560px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero h1 {
+        font-size: clamp(3rem, 15vw, 4.6rem);
+      }
+
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .signal-ring {
+        width: 190px;
+      }
+    }
+
+    /* ---------- Toolbelt ---------- */
+
+    .toolbelt {
+      margin-top: 10px;
+      padding: 18px 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      overflow: hidden;
+    }
+
+    .toolbelt-label {
+      flex: 0 0 auto;
+      color: var(--faint);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .ticker {
+      display: flex;
+      gap: 30px;
+      min-width: max-content;
+      animation: ticker 36s linear infinite;
+    }
+
+    .toolbelt:hover .ticker {
+      animation-play-state: paused;
+    }
+
+    .ticker span {
+      color: var(--muted);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 720px) {
+      .toolbelt {
+        border-radius: var(--radius-md);
+        padding: 16px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    /* ---------- Projects ---------- */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .project {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .project.featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .project-kicker {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 18px;
+      color: var(--copper);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .project h3 {
+      max-width: 620px;
+      margin-bottom: 12px;
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.72;
+    }
+
+    .project-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 22px 0 0;
+    }
+
+    .metric {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      background: rgba(255, 255, 255, 0.022);
+      color: var(--text);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.64rem;
+      line-height: 1.4;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(122, 167, 247, 0.14);
+      background: var(--steel-soft);
+      color: #b9d4ff;
+      font-size: 0.66rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 22px;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .project-link span {
+      transition: transform 0.2s ease;
+    }
+
+    .project-link:hover span {
+      transform: translateX(3px);
+    }
+
+    .project-side {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    .project-side strong {
+      display: block;
+      margin-bottom: 12px;
+      color: #f1e2c8;
+      font-family: "Sora", sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .project-side ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .project-side li {
+      display: flex;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+
+    .project-side li::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 5px;
+      height: 5px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 8px rgba(98, 230, 207, 0.7);
+    }
+
+    @media (max-width: 860px) {
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project.featured {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- Experience ---------- */
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .role {
+      padding: 24px 26px;
+      border-radius: var(--radius-xl);
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 24px;
+    }
+
+    .role-meta {
+      color: var(--faint);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      line-height: 1.6;
+    }
+
+    .role-meta strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--copper);
+      font-weight: 500;
+    }
+
+    .role h3 {
+      margin-bottom: 4px;
+      font-size: 1.1rem;
+    }
+
+    .role-company {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .role ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .role li {
+      display: flex;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .role li::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 5px;
+      height: 5px;
+      margin-top: 7px;
+      border-radius: 50%;
+      background: var(--steel);
+      box-shadow: 0 0 8px rgba(122, 167, 247, 0.7);
+    }
+
+    @media (max-width: 720px) {
+      .role {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    /* ---------- Skills ---------- */
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .skill {
+      padding: 22px;
+      border-radius: var(--radius-md);
+    }
+
+    .skill h3 {
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .skill p {
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 860px) {
+      .skill-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .skill-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cert-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .cert {
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 164, 92, 0.14);
+      background: var(--copper-soft);
+      color: #efd5ad;
+      font-size: 0.66rem;
+    }
+
+    /* ---------- About ---------- */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .about-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+    }
+
+    .about-card h3 {
+      margin-bottom: 12px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+
+    .about-card p + p {
+      margin-top: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- Contact ---------- */
+
+    .contact {
+      padding: 44px;
+      border-radius: var(--radius-xl);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: end;
+    }
+
+    .contact h2 {
+      margin-bottom: 12px;
+    }
+
+    .contact p {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      background: rgba(255, 255, 255, 0.022);
+      font-size: 0.8rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .contact-link:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .contact-link span:first-child {
+      color: var(--faint);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .contact-link span:last-child {
+      color: var(--text);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    @media (max-width: 760px) {
+      .contact {
+        grid-template-columns: 1fr;
+        padding: 28px;
+      }
+    }
+
+    /* ---------- Footer ---------- */
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 4px 0;
+      color: var(--faint);
+      font-size: 0.7rem;
+    }
+
+    .footer a {
+      color: var(--muted);
+    }
+
+    @media (max-width: 620px) {
+      .footer {
+        flex-direction: column;
+      }
+    }
+
+    /* ---------- Motion ---------- */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes drift {
+      from {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      to {
+        transform: translate3d(40px, -30px, 0) scale(1.08);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.9);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="aurora" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Emmanuel Ojike, home">
+        <span class="brand-mark">EO</span>
+        <span>Emmanuel Ojike</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+      </div>
+
+      <a class="nav-cta" href="mailto:tcojike@gmail.com">
+        Let’s talk
+      </a>
+    </nav>
+  </header>
+
+  <main class="page" id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Open to SOC, incident response, and digital forensics roles
+        </div>
+
+        <h1 id="hero-title">
+          Emmanuel
+          <span>Ojike.</span>
+        </h1>
+
+        <div class="hero-title">
+          <span>SOC Analyst</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span>Digital Forensics</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span>AI Safety Research</span>
+        </div>
+
+        <p class="hero-summary">
+          CySA+, Security+, and Splunk certified analyst with 7+ years in IT and
+          help desk. I protect sensitive data, investigate incidents, and build
+          practical security workflows. Currently completing an M.S. in Digital
+          Forensics and Cybersecurity at John Jay College.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">
+            View selected work
+            <span aria-hidden="true">↘</span>
+          </a>
+
+          <a class="btn btn-ghost" href="Emmanuel_Ojike_Resume.pdf" download>
+            Download résumé
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span>Bronx, NY</span>
+          <a href="mailto:tcojike@gmail.com">tcojike@gmail.com</a>
+          <a href="https://www.linkedin.com/in/ojike" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/tcojike" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <aside class="signal-panel glass" aria-label="Professional snapshot">
+        <div class="signal-top">
+          <span class="signal-label">Security signal</span>
+          <span class="signal-badge">ACTIVE</span>
+        </div>
+
+        <div class="signal-ring" aria-hidden="true">
+          <div class="signal-center">
+            <strong>7+</strong>
+            <span>years in IT</span>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <strong>100%</strong>
+            <span>policy compliance</span>
+          </div>
+          <div class="stat">
+            <strong>40k+</strong>
+            <span>AI responses evaluated</span>
+          </div>
+          <div class="stat">
+            <strong>3</strong>
+            <span>security certs</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TOOLBELT -->
+    <div class="toolbelt glass" aria-label="Tools and technologies">
+      <span class="toolbelt-label">Toolbelt</span>
+      <div class="ticker" aria-hidden="true">
+        <span>Splunk</span>
+        <span>Microsoft Defender</span>
+        <span>Wireshark</span>
+        <span>Nessus</span>
+        <span>Nmap</span>
+        <span>Burp Suite</span>
+        <span>Kali Linux</span>
+        <span>Active Directory</span>
+        <span>Azure</span>
+        <span>AWS</span>
+        <span>PowerShell</span>
+        <span>Python</span>
+        <span>Splunk</span>
+        <span>Microsoft Defender</span>
+        <span>Wireshark</span>
+        <span>Nessus</span>
+        <span>Nmap</span>
+        <span>Burp Suite</span>
+        <span>Kali Linux</span>
+        <span>Active Directory</span>
+        <span>Azure</span>
+        <span>AWS</span>
+        <span>PowerShell</span>
+        <span>Python</span>
+      </div>
+    </div>
+
+    <!-- WORK -->
+    <section id="work" aria-labelledby="work-title">
+      <p class="eyebrow">01 / Selected work</p>
+      <h2 id="work-title">Evidence over claims.</h2>
+      <p class="section-intro">
+        A mix of forensic investigation, network defense, and AI safety research.
+        Each project includes the metric, method, and artifact that mattered.
+      </p>
+
+      <div class="project-grid">
+        <article class="project featured glass reveal">
+          <div>
+            <div class="project-kicker">AI safety research / independent</div>
+            <h3>HarmBench evaluation of system prompts in locally hosted LLMs</h3>
+            <p>
+              Evaluated 14 open-weight models, 4B to 9B parameters, on the
+              320-behavior HarmBench text test set under no system prompt, vendor
+              default, and a conservative defensive prompt. Measured both attack
+              success and benign over-refusal, then scored reasoning traces
+              separately.
+            </p>
+
+            <div class="project-metrics">
+              <div class="metric">40,320 HarmBench responses</div>
+              <div class="metric">12,600 benign prompts</div>
+              <div class="metric">5.8% ASR with defensive prompt</div>
+            </div>
+
+            <div class="tags">
+              <span class="tag">HarmBench</span>
+              <span class="tag">vLLM</span>
+              <span class="tag">Python</span>
+              <span class="tag">Claude Code</span>
+              <span class="tag">AI Safety</span>
+            </div>
+
+            <a class="project-link" href="https://github.com/tcojike" target="_blank" rel="noreferrer">
+              View GitHub profile <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <aside class="project-side">
+            <strong>What made it useful</strong>
+            <ul>
+              <li>Paired safety and over-refusal metrics instead of reporting only attack success.</li>
+              <li>Frozen prompt and checksum before any results existed.</li>
+              <li>Separate scoring for reasoning traces and truncated outputs.</li>
+              <li>Reproducible pipeline with per-response labels and result files.</li>
+            </ul>
+          </aside>
+        </article>
+
+        <article class="project glass reveal">
+          <div class="project-kicker">Digital forensics / John Jay College</div>
+          <h3>Corporate data exfiltration investigation</h3>
+          <p>
+            Reconstructed the timeline of unauthorized access in a simulated data
+            exfiltration incident by analyzing disk and network artifacts. Delivered
+            an escalation-ready report for legal review with chain of custody,
+            acquisition steps, and findings.
+          </p>
+
+          <div class="project-metrics">
+            <div class="metric">Timeline reconstruction</div>
+            <div class="metric">Legal-ready report</div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">Disk artifacts</span>
+            <span class="tag">Network artifacts</span>
+            <span class="tag">Chain of custody</span>
+            <span class="tag">Evidence handling</span>
+          </div>
+        </article>
+
+        <article class="project glass reveal">
+          <div class="project-kicker">Network security / Monroe College</div>
+          <h3>Controlled network penetration test and remediation</h3>
+          <p>
+            Remediated vulnerabilities found during penetration testing of a
+            controlled network by implementing layered security controls. Focused on
+            practical fixes that reduced exposure without breaking service.
+          </p>
+
+          <div class="project-metrics">
+            <div class="metric">Layered controls</div>
+            <div class="metric">Vulnerability remediation</div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">Nessus</span>
+            <span class="tag">Nmap</span>
+            <span class="tag">Metasploit</span>
+            <span class="tag">Burp Suite</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" aria-labelledby="experience-title">
+      <p class="eyebrow">02 / Experience</p>
+      <h2 id="experience-title">Security work, not just security study.</h2>
+      <p class="section-intro">
+        Government, healthcare IT, and help desk experience with measurable
+        outcomes in compliance, operations, and customer service.
+      </p>
+
+      <div class="timeline">
+        <article class="role glass reveal">
+          <div class="role-meta">
+            <strong>Aug 2024 / Present</strong>
+            New York, NY
+          </div>
+          <div>
+            <h3>Benefits Opportunity Specialist</h3>
+            <p class="role-company">NYC Human Resources Administration, Department of Social Services</p>
+            <ul>
+              <li>Resolved 90% of client eligibility barriers across cash assistance, food stamp, and rental support programs by applying complex regulatory guidelines.</li>
+              <li>Sustained a 98% on-time processing rate and 100% policy compliance for 2+ years on a high-volume caseload.</li>
+              <li>Protected applicant PII for 2+ years in the S.A.V.E. system by following government information-handling, confidentiality, and access-control protocols.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role glass reveal">
+          <div class="role-meta">
+            <strong>Sep 2023 / Dec 2023</strong>
+            Bronx, NY
+          </div>
+          <div>
+            <h3>Junior Network Engineer Intern</h3>
+            <p class="role-company">RAIN Total Care</p>
+            <ul>
+              <li>Resolved 95% of helpdesk issues within SLA by implementing a new ticketing system.</li>
+              <li>Cut system downtime 20% by establishing a proactive maintenance schedule and running routine diagnostics.</li>
+              <li>Improved IT asset tracking accuracy 30% by implementing an inventory management system.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role glass reveal">
+          <div class="role-meta">
+            <strong>Jan 2022 / Jan 2023</strong>
+            Lagos, Nigeria
+          </div>
+          <div>
+            <h3>IT Support Specialist</h3>
+            <p class="role-company">Pizzle Venture</p>
+            <ul>
+              <li>Secured access for 200+ users with minimal downtime by administering Windows Server and Active Directory.</li>
+              <li>Reduced system vulnerabilities 50% and achieved 100% IT regulatory compliance by implementing daily maintenance protocols and partnering with government agencies.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role glass reveal">
+          <div class="role-meta">
+            <strong>May 2015 / Dec 2021</strong>
+            Abuja, Nigeria
+          </div>
+          <div>
+            <h3>Help Desk Manager</h3>
+            <p class="role-company">My Best Communication</p>
+            <ul>
+              <li>Improved response time 25% and raised customer satisfaction to 95% by leading a team of 10 help desk professionals.</li>
+              <li>Cut vendor issue resolution time 40% and raised service efficiency 20% by managing vendor SLAs and implementing ITIL best practices.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-labelledby="skills-title">
+      <p class="eyebrow">03 / Capabilities</p>
+      <h2 id="skills-title">The stack behind the work.</h2>
+      <p class="section-intro">
+        Tools I use for detection, investigation, hardening, and documentation.
+      </p>
+
+      <div class="skill-grid">
+        <article class="skill glass reveal">
+          <h3>SOC and incident response</h3>
+          <p>Splunk SIEM, Microsoft Defender EDR, IDS/IPS, Wireshark, log analysis, incident response, forensic analysis.</p>
+        </article>
+
+        <article class="skill glass reveal">
+          <h3>Vulnerability and penetration testing</h3>
+          <p>Tenable Nessus, Nmap, Metasploit, Burp Suite, Kali Linux, remediation validation.</p>
+        </article>
+
+        <article class="skill glass reveal">
+          <h3>Endpoint, identity, and OS</h3>
+          <p>Microsoft Defender, Microsoft Intune, Active Directory, Windows Server, Windows, Linux.</p>
+        </article>
+
+        <article class="skill glass reveal">
+          <h3>Compliance and risk</h3>
+          <p>NIST 800 Series, FISMA, FIPS 199, ISO/IEC standards, risk assessment, disaster recovery and COOP planning.</p>
+        </article>
+
+        <article class="skill glass reveal">
+          <h3>Networking and cloud</h3>
+          <p>TCP/IP, VLANs, firewalls, LAN/WAN, SSL/TLS, IPsec, Azure, AWS.</p>
+        </article>
+
+        <article class="skill glass reveal">
+          <h3>Scripting and automation</h3>
+          <p>PowerShell, Bash, Python, workflow documentation, repeatable evidence handling.</p>
+        </article>
+      </div>
+
+      <div class="cert-row" aria-label="Certifications">
+        <span class="cert">CompTIA CySA+</span>
+        <span class="cert">CompTIA Security+</span>
+        <span class="cert">Splunk Certified User</span>
+        <span class="cert">CompTIA SecurityX</span>
+        <span class="cert">CompTIA CSAP</span>
+        <span class="cert">Google Cybersecurity Certificate</span>
+        <span class="cert">Google IT Support</span>
+        <span class="cert">Ethical Hacking Certificate</span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <p class="eyebrow">04 / About</p>
+      <h2 id="about-title">Calm under pressure. Careful with evidence.</h2>
+
+      <div class="about-grid">
+        <article class="about-card glass reveal">
+          <h3>Security plus public service</h3>
+          <p>
+            I have spent the last two years protecting applicant PII in a
+            government environment while handling a high-volume caseload. That work
+            taught me to follow policy, document decisions, and stay calm when
+            someone needs help quickly.
+          </p>
+          <p>
+            Before that, I worked in IT support and network operations, where I
+            learned to measure outcomes: downtime, resolution time, asset accuracy,
+            and compliance.
+          </p>
+        </article>
+
+        <article class="about-card glass reveal">
+          <h3>Forensics and AI safety</h3>
+          <p>
+            I am completing an M.S. in Digital Forensics and Cybersecurity at John
+            Jay College. My current work includes evidence handling, incident
+            timelines, and evaluating how system prompts affect the safety of
+            locally hosted open-weight models.
+          </p>
+          <p>
+            I am based in Bronx, NY and open to SOC Analyst, Incident Response, and
+            Digital Forensics roles.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="contact glass reveal">
+        <div>
+          <p class="eyebrow">05 / Contact</p>
+          <h2 id="contact-title">Need someone who can investigate, document, and ship?</h2>
+          <p>
+            I am available for SOC Analyst, Incident Response, and Digital Forensics
+            opportunities. Email is the fastest way to reach me.
+          </p>
+        </div>
+
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:tcojike@gmail.com">
+            <span>Email</span>
+            <span>tcojike@gmail.com</span>
+          </a>
+
+          <a class="contact-link" href="tel:+18566319227">
+            <span>Phone</span>
+            <span>(856) 631-9227</span>
+          </a>
+
+          <a class="contact-link" href="https://www.linkedin.com/in/ojike" target="_blank" rel="noreferrer">
+            <span>LinkedIn</span>
+            <span>linkedin.com/in/ojike</span>
+          </a>
+
+          <a class="contact-link" href="https://github.com/tcojike" target="_blank" rel="noreferrer">
+            <span>GitHub</span>
+            <span>github.com/tcojike</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Emmanuel Ojike. Built as a single-page portfolio.</span>
+      <span>
+        <a href="#top">Back to top</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("visible"));
+    }
+
+    const glow = document.querySelector(".cursor-glow");
+
+    if (glow && window.matchMedia("(pointer: fine)").matches) {
+      let rafId = null;
+
+      window.addEventListener("pointermove", (event) => {
+        if (rafId) return;
+
+        rafId = requestAnimationFrame(() => {
+          glow.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
+          rafId = null;
+        });
+      });
+    }
+  </script>
+</body>
+</html>
