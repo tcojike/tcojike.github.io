@@ -839,6 +839,45 @@
     @media (max-width: 860px) { .skill-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 560px) { .skill-grid { grid-template-columns: 1fr; } }
 
+    .proficiency {
+      display: grid;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .proficiency-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 46px;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .proficiency-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .proficiency-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--copper), var(--steel));
+    }
+
+    .proficiency-value {
+      text-align: right;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      color: var(--faint);
+    }
+
+    @media (max-width: 560px) {
+      .proficiency-row { grid-template-columns: 110px 1fr 40px; }
+    }
+
     .edu-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
@@ -1178,9 +1217,9 @@
       <p class="eyebrow"><span class="num">01</span> Selected work</p>
       <h2 id="work-title">Evidence over claims.</h2>
       <p class="section-intro">
-        Four projects that show how I investigate, exploit, harden, migrate, and
-        document. Each one includes the method, the artifact, and the outcome that
-        mattered.
+        Eight projects that show how I investigate, exploit, harden, monitor,
+        migrate, and document. Each one includes the method, the artifact, and the
+        outcome that mattered.
       </p>
 
       <div class="project-grid">
@@ -1272,6 +1311,7 @@
           <div class="project-metrics">
             <div class="metric">3-week onsite engagement</div>
             <div class="metric">7 test domains</div>
+            <div class="metric">50+ high-risk vulnerabilities</div>
             <div class="metric">30+ additional findings</div>
           </div>
 
@@ -1324,6 +1364,148 @@
             </a>
           </div>
         </article>
+
+        <article class="project glass reveal">
+          <div class="project-kicker">Active Directory security / portfolio project</div>
+          <h3>Active Directory cybersecurity lab</h3>
+          <p>
+            An eight-module AD lab built on a single-domain corp.lab forest with two
+            domain controllers, member servers, and workstations. Covers domain
+            build, hardening baseline, Group Policy design and RSoP verification,
+            Sysmon and advanced audit monitoring, MITRE ATT&CK attack simulation,
+            incident response, recovery, and post-incident review.
+          </p>
+
+          <div class="project-metrics">
+            <div class="metric">8 modules</div>
+            <div class="metric">2 domain controllers</div>
+            <div class="metric">5 ATT&CK techniques</div>
+            <div class="metric">Detection to recovery</div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">Active Directory</span>
+            <span class="tag">Windows Server</span>
+            <span class="tag">Group Policy</span>
+            <span class="tag">Sysmon</span>
+            <span class="tag">MITRE ATT&CK</span>
+            <span class="tag">Incident response</span>
+          </div>
+
+          <div class="project-actions">
+            <a class="btn btn-primary" href="Active_Directory_Cybersecurity_Lab.pdf" download>
+              Download lab report (PDF)
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/ojike/AD-Cybersecurity-Project" target="_blank" rel="noreferrer">
+              View repository <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project glass reveal">
+          <div class="project-kicker">Python security tooling / portfolio project</div>
+          <h3>Attack Vector: Python port scanner</h3>
+          <p>
+            A lightweight Nmap-based reconnaissance utility built in Python with
+            python-nmap. The report covers Nmap port-state logic, the library,
+            module structure, interface, timestamped logging, error handling, and
+            an authorized-use statement for controlled environments.
+          </p>
+
+          <div class="project-metrics">
+            <div class="metric">Single Python module</div>
+            <div class="metric">python-nmap</div>
+            <div class="metric">Timestamped scan logs</div>
+            <div class="metric">Authorized-use scope</div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Nmap</span>
+            <span class="tag">python-nmap</span>
+            <span class="tag">Port scanning</span>
+            <span class="tag">Logging</span>
+            <span class="tag">Reconnaissance</span>
+          </div>
+
+          <div class="project-actions">
+            <a class="btn btn-primary" href="Attack_Vector_Python_Port_Scanner.pdf" download>
+              Download tool report (PDF)
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/ojike/attack-vector-cyber-security" target="_blank" rel="noreferrer">
+              View repository <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project glass reveal">
+          <div class="project-kicker">SIEM deployment / portfolio project</div>
+          <h3>Splunk SIEM deployment and visibility uplift</h3>
+          <p>
+            Deployed Splunk as a SIEM to centralize fragmented security logs into
+            one pipeline across five source classes. Built the searches, alerts,
+            and dashboards that turn the event stream into answers. Visibility
+            rose 40%, mean time to detect fell from 26 hours to 15.5 hours, and
+            active detections grew from 48 to 65.
+          </p>
+
+          <div class="project-metrics">
+            <div class="metric">+40% visibility (13.5k to 18.9k assets)</div>
+            <div class="metric">MTTD 26h to 15.5h</div>
+            <div class="metric">48 to 65 detections</div>
+            <div class="metric">5 source classes</div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">Splunk</span>
+            <span class="tag">Sysmon</span>
+            <span class="tag">Universal forwarders</span>
+            <span class="tag">HEC</span>
+            <span class="tag">SPL</span>
+            <span class="tag">ATT&CK</span>
+          </div>
+
+          <div class="project-actions">
+            <a class="btn btn-primary" href="Splunk_SIEM_Deployment_Visibility_Uplift.pdf" download>
+              Download SIEM report (PDF)
+            </a>
+          </div>
+        </article>
+
+        <article class="project glass reveal">
+          <div class="project-kicker">Network traffic analysis / portfolio project</div>
+          <h3>Network traffic analysis and IOC identification</h3>
+          <p>
+            Analyzed packet captures in Wireshark and tshark to surface indicators
+            of compromise: periodic beaconing, internal scan fan-out, and DNS
+            lookups matching known-bad infrastructure. Built an indicator register
+            with evidence trails and fed the IOCs into detection, lifting active
+            detections from 48 to 65 and adding the platform's first behavioral
+            detection family.
+          </p>
+
+          <div class="project-metrics">
+            <div class="metric">+35.4% detections (48 to 65)</div>
+            <div class="metric">17 IOC-derived detections</div>
+            <div class="metric">Beacon, scan, and DNS IOCs</div>
+            <div class="metric">NIST 800-61r3 aligned</div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">Wireshark</span>
+            <span class="tag">tshark</span>
+            <span class="tag">pcap</span>
+            <span class="tag">IOC</span>
+            <span class="tag">Beaconing</span>
+            <span class="tag">Incident response</span>
+          </div>
+
+          <div class="project-actions">
+            <a class="btn btn-primary" href="Network_Traffic_Analysis_IOC_Identification.pdf" download>
+              Download analysis report (PDF)
+            </a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1361,9 +1543,10 @@
             <h3>Junior Network Engineer Intern</h3>
             <p class="role-company">RAIN Total Care</p>
             <ul>
-              <li>Improved issue-resolution rate to 95% within SLA by deploying a new helpdesk ticketing system and performing routine diagnostics on network equipment.</li>
+              <li>Enhanced network performance by 25% through router, switch, and firewall configuration, and detected and corrected 30+ problems via comprehensive scans and penetration tests.</li>
               <li>Cut system downtime by 20% by designing and executing a proactive maintenance schedule for network and endpoint infrastructure.</li>
               <li>Increased asset-tracking accuracy by 30% by implementing an IT inventory management system that improved endpoint visibility across the environment.</li>
+              <li>Decreased security risks by 30% by implementing targeted controls and creating compliant security policies, reducing potential regulatory fines by 25%.</li>
             </ul>
           </div>
         </article>
@@ -1394,7 +1577,8 @@
             <h3>Help Desk Manager</h3>
             <p class="role-company">My Best Communication</p>
             <ul>
-              <li>Improved incident response time by 25% and customer satisfaction to 95% by leading and coaching a 10-person help desk team.</li>
+              <li>Improved incident response time by 25% and customer satisfaction from 75% to 95% by leading and coaching a 10-person help desk team.</li>
+              <li>Oversaw a $500,000 department budget, achieving a 10% cost reduction while maintaining 100% regulatory compliance.</li>
               <li>Increased service efficiency by 20% by implementing ITIL-aligned incident and problem management practices.</li>
               <li>Reduced vendor-related resolution time by 40% by establishing and enforcing formal SLAs with 12+ third-party vendors.</li>
             </ul>
@@ -1430,7 +1614,7 @@
 
         <article class="skill glass reveal">
           <h3>Cloud and scripting</h3>
-          <p>Windows Server, Active Directory, Azure, AWS, Bash, Perl, PowerShell.</p>
+          <p>Windows Server, Active Directory, Azure, AWS, Bash, Perl, PowerShell, Python.</p>
         </article>
 
         <article class="skill glass reveal">
@@ -1442,6 +1626,48 @@
           <h3>Project delivery and compliance</h3>
           <p>Phased rollout planning, pilot testing, risk registers, stakeholder communication, training delivery, NIST 800 Series, FIPS 199, FISMA, ISO/IEC, OMB memoranda, OSSTMM, OWASP.</p>
         </article>
+      </div>
+
+      <div class="skill glass reveal" style="margin-top: 14px;">
+        <h3>Self-rated expertise</h3>
+        <p>From my portfolio site, a quick view of where I focus.</p>
+        <div class="proficiency">
+          <div class="proficiency-row">
+            <span>Penetration Testing</span>
+            <div class="proficiency-bar"><div class="proficiency-fill" style="width: 95%;"></div></div>
+            <span class="proficiency-value">95%</span>
+          </div>
+          <div class="proficiency-row">
+            <span>Cybersecurity</span>
+            <div class="proficiency-bar"><div class="proficiency-fill" style="width: 90%;"></div></div>
+            <span class="proficiency-value">90%</span>
+          </div>
+          <div class="proficiency-row">
+            <span>Networking</span>
+            <div class="proficiency-bar"><div class="proficiency-fill" style="width: 90%;"></div></div>
+            <span class="proficiency-value">90%</span>
+          </div>
+          <div class="proficiency-row">
+            <span>Incident Response</span>
+            <div class="proficiency-bar"><div class="proficiency-fill" style="width: 85%;"></div></div>
+            <span class="proficiency-value">85%</span>
+          </div>
+          <div class="proficiency-row">
+            <span>Data Privacy</span>
+            <div class="proficiency-bar"><div class="proficiency-fill" style="width: 85%;"></div></div>
+            <span class="proficiency-value">85%</span>
+          </div>
+          <div class="proficiency-row">
+            <span>Audit & Compliance</span>
+            <div class="proficiency-bar"><div class="proficiency-fill" style="width: 80%;"></div></div>
+            <span class="proficiency-value">80%</span>
+          </div>
+          <div class="proficiency-row">
+            <span>Security Training</span>
+            <div class="proficiency-bar"><div class="proficiency-fill" style="width: 80%;"></div></div>
+            <span class="proficiency-value">80%</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1461,6 +1687,12 @@
             <h3>Bachelor of Science in Computer Networks and Cybersecurity</h3>
             <p class="edu-school">Monroe College, Bronx, NY</p>
             <span class="edu-date">December 2023</span>
+          </article>
+
+          <article class="edu-card glass reveal" style="margin-top: 18px;">
+            <h3>Associate of Science in Computer Information Systems</h3>
+            <p class="edu-school">Monroe College, Bronx, NY</p>
+            <span class="edu-date">December 2022</span>
           </article>
         </div>
 
@@ -1502,12 +1734,13 @@
         </article>
 
         <article class="about-card glass reveal">
-          <h3>Forensics, exploitation, migration, and AI safety</h3>
+          <h3>Forensics, exploitation, migration, monitoring, and AI safety</h3>
           <p>
             I am completing an M.S. in Digital Forensics and Cybersecurity at John
             Jay College. My current work includes evidence handling, incident
-            timelines, and evaluating how system prompts affect the safety of
-            locally hosted open-weight models.
+            timelines, SIEM pipeline design, packet-level threat analysis, and
+            evaluating how system prompts affect the safety of locally hosted
+            open-weight models.
           </p>
           <p>
             I am based in Bronx, NY and open to Security Operations, Incident
@@ -1522,7 +1755,7 @@
       <div class="contact glass reveal">
         <div>
           <p class="eyebrow"><span class="num">06</span> Contact</p>
-          <h2 id="contact-title">Need someone who can investigate, exploit, migrate, document, and ship?</h2>
+          <h2 id="contact-title">Need someone who can investigate, exploit, migrate, monitor, document, and ship?</h2>
           <p>
             I am available for Security Operations, Incident Response, and Digital
             Forensics opportunities. Email is the fastest way to reach me.
