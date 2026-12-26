@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Emmanuel Ojike: SOC Analyst, Digital Forensics graduate student, and AI safety researcher based in Bronx, NY." />
+  <meta name="description" content="Emmanuel Ojike. Cybersecurity graduate student and SOC analyst candidate with hands-on digital forensics, network security, ethical hacking, and AI safety research experience." />
   <meta name="theme-color" content="#06080c" />
-  <title>Emmanuel Ojike | SOC Analyst & Digital Forensics</title>
+  <title>Emmanuel Ojike | Security Operations & Digital Forensics</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,43 +14,28 @@
   <style>
     :root {
       color-scheme: dark;
-
       --bg: #06080c;
-      --bg-elevated: #0b1118;
+      --panel: #0a1017;
       --text: #e9eef5;
-      --muted: #96a3b8;
-      --faint: #5f6b7c;
-
+      --muted: #94a2b6;
+      --faint: #5d6a7c;
       --copper: #d9a45c;
       --copper-soft: rgba(217, 164, 92, 0.14);
       --steel: #7aa7f7;
       --steel-soft: rgba(122, 167, 247, 0.12);
       --mint: #62e6cf;
       --mint-soft: rgba(98, 230, 207, 0.1);
-
-      --glass-bg: linear-gradient(
-        150deg,
-        rgba(255, 255, 255, 0.075),
-        rgba(255, 255, 255, 0.022) 46%,
-        rgba(255, 255, 255, 0.04)
-      );
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.03),
-        0 30px 80px rgba(0, 0, 0, 0.5);
-
-      --radius-xl: 30px;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 11px;
-
+      --glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.022) 46%, rgba(255, 255, 255, 0.04));
+      --glass-border: rgba(255, 255, 255, 0.115);
+      --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.03), 0 30px 80px rgba(0, 0, 0, 0.5);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
       --max: 1180px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
@@ -69,34 +54,24 @@
       text-rendering: optimizeLegibility;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img,
-    svg {
-      display: block;
-      max-width: 100%;
-    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
 
     ::selection {
       background: rgba(217, 164, 92, 0.35);
       color: #fff;
     }
 
-    /* ---------- Background ---------- */
-
     .bg-grid {
       position: fixed;
       inset: 0;
       z-index: -3;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(circle at 50% 20%, black, transparent 75%);
-      -webkit-mask-image: radial-gradient(circle at 50% 20%, black, transparent 75%);
+        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 68px 68px;
+      mask-image: radial-gradient(circle at 50% 18%, black, transparent 74%);
+      -webkit-mask-image: radial-gradient(circle at 50% 18%, black, transparent 74%);
     }
 
     .aurora {
@@ -122,29 +97,16 @@
     }
 
     .aurora span:nth-child(1) {
-      width: 440px;
-      height: 440px;
-      left: -140px;
-      top: 8%;
+      width: 440px; height: 440px; left: -140px; top: 8%;
       background: rgba(122, 167, 247, 0.2);
     }
-
     .aurora span:nth-child(2) {
-      width: 400px;
-      height: 400px;
-      right: -120px;
-      top: 34%;
-      background: rgba(217, 164, 92, 0.17);
-      animation-delay: -7s;
+      width: 400px; height: 400px; right: -120px; top: 34%;
+      background: rgba(217, 164, 92, 0.17); animation-delay: -7s;
     }
-
     .aurora span:nth-child(3) {
-      width: 480px;
-      height: 480px;
-      left: 36%;
-      bottom: -200px;
-      background: rgba(98, 230, 207, 0.13);
-      animation-delay: -12s;
+      width: 480px; height: 480px; left: 36%; bottom: -200px;
+      background: rgba(98, 230, 207, 0.13); animation-delay: -12s;
     }
 
     body::after {
@@ -160,11 +122,9 @@
 
     .cursor-glow {
       position: fixed;
-      left: 0;
-      top: 0;
+      left: 0; top: 0;
       z-index: 0;
-      width: 600px;
-      height: 600px;
+      width: 600px; height: 600px;
       border-radius: 50%;
       pointer-events: none;
       transform: translate(-50%, -50%);
@@ -174,13 +134,7 @@
       will-change: transform;
     }
 
-    @media (pointer: fine) {
-      .cursor-glow {
-        opacity: 1;
-      }
-    }
-
-    /* ---------- Glass ---------- */
+    @media (pointer: fine) { .cursor-glow { opacity: 1; } }
 
     .glass {
       position: relative;
@@ -201,16 +155,8 @@
       border-radius: inherit;
       padding: 1px;
       pointer-events: none;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.34),
-        rgba(255, 255, 255, 0.015) 28%,
-        rgba(217, 164, 92, 0.22) 68%,
-        rgba(122, 167, 247, 0.22)
-      );
-      -webkit-mask:
-        linear-gradient(#000 0 0) content-box,
-        linear-gradient(#000 0 0);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.015) 28%, rgba(217, 164, 92, 0.22) 68%, rgba(122, 167, 247, 0.22));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
     }
@@ -223,19 +169,10 @@
       height: 65%;
       pointer-events: none;
       transform: rotate(-5deg);
-      background: radial-gradient(
-        ellipse at 35% 0%,
-        rgba(255, 255, 255, 0.11),
-        transparent 62%
-      );
+      background: radial-gradient(ellipse at 35% 0%, rgba(255, 255, 255, 0.11), transparent 62%);
     }
 
-    .glass > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ---------- Layout ---------- */
+    .glass > * { position: relative; z-index: 1; }
 
     .page {
       width: min(var(--max), calc(100% - 40px));
@@ -245,21 +182,21 @@
       z-index: 1;
     }
 
-    section {
-      padding: 96px 0 24px;
-    }
+    section { padding: 92px 0 24px; }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       margin: 0 0 18px;
       color: var(--copper);
       font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.16em;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
     }
+
+    .eyebrow .num { color: var(--faint); }
 
     .eyebrow::before {
       content: "";
@@ -268,9 +205,7 @@
       background: linear-gradient(90deg, var(--copper), transparent);
     }
 
-    h1,
-    h2,
-    h3 {
+    h1, h2, h3 {
       margin: 0;
       font-family: "Sora", "Inter", sans-serif;
       font-weight: 600;
@@ -278,39 +213,21 @@
       line-height: 1.06;
     }
 
-    h2 {
-      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
-      margin-bottom: 16px;
-    }
-
-    h3 {
-      font-size: 1.18rem;
-      letter-spacing: -0.025em;
-    }
-
-    p {
-      margin: 0;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
+    h2 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); margin-bottom: 16px; }
+    h3 { font-size: 1.15rem; letter-spacing: -0.025em; }
+    p { margin: 0; }
 
     .section-intro {
-      max-width: 660px;
+      max-width: 640px;
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       line-height: 1.72;
       margin-bottom: 36px;
     }
 
-    /* ---------- Nav ---------- */
-
     .nav-wrap {
       position: fixed;
-      top: 18px;
-      left: 0;
-      right: 0;
+      top: 18px; left: 0; right: 0;
       z-index: 100;
       display: flex;
       justify-content: center;
@@ -327,16 +244,10 @@
       padding: 12px 14px 12px 20px;
       border-radius: 999px;
       pointer-events: auto;
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.07),
-        rgba(255, 255, 255, 0.022)
-      );
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.022));
       -webkit-backdrop-filter: blur(26px) saturate(170%);
       backdrop-filter: blur(26px) saturate(170%);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        0 18px 50px rgba(0, 0, 0, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 50px rgba(0, 0, 0, 0.4);
       border: 1px solid rgba(255, 255, 255, 0.11);
     }
 
@@ -352,8 +263,7 @@
     }
 
     .brand-mark {
-      width: 28px;
-      height: 28px;
+      width: 28px; height: 28px;
       border-radius: 9px;
       display: grid;
       place-items: center;
@@ -373,14 +283,8 @@
       font-size: 0.82rem;
     }
 
-    .nav-links a {
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--text);
-    }
+    .nav-links a { transition: color 0.2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
 
     .nav-cta {
       display: inline-flex;
@@ -403,30 +307,21 @@
     }
 
     @media (max-width: 840px) {
-      .nav-links {
-        display: none;
-      }
-
-      .nav {
-        padding: 10px 12px 10px 16px;
-      }
+      .nav-links { display: none; }
+      .nav { padding: 10px 12px 10px 16px; }
     }
 
-    /* ---------- Hero ---------- */
-
     .hero {
-      min-height: 92vh;
+      min-height: 94vh;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
       align-items: center;
       gap: 48px;
       padding-top: 132px;
-      padding-bottom: 50px;
+      padding-bottom: 40px;
     }
 
-    .hero-copy {
-      max-width: 740px;
-    }
+    .hero-copy { max-width: 740px; }
 
     .status {
       display: inline-flex;
@@ -443,8 +338,7 @@
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 7px; height: 7px;
       border-radius: 50%;
       background: var(--mint);
       box-shadow: 0 0 12px rgba(98, 230, 207, 0.9);
@@ -455,7 +349,7 @@
       font-size: clamp(3.6rem, 9.2vw, 7.6rem);
       line-height: 0.9;
       letter-spacing: -0.065em;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .hero h1 span {
@@ -473,14 +367,13 @@
       gap: 10px;
       margin-bottom: 22px;
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       letter-spacing: 0.02em;
     }
 
     .hero-title .sep {
-      width: 4px;
-      height: 4px;
+      width: 4px; height: 4px;
       border-radius: 50%;
       background: var(--faint);
     }
@@ -492,6 +385,8 @@
       line-height: 1.78;
       margin-bottom: 32px;
     }
+
+    .hero-summary strong { color: var(--text); font-weight: 600; }
 
     .hero-actions {
       display: flex;
@@ -544,21 +439,13 @@
       font-size: 0.76rem;
     }
 
-    .hero-meta a {
-      color: var(--muted);
-      transition: color 0.2s ease;
-    }
-
-    .hero-meta a:hover {
-      color: var(--text);
-    }
-
-    /* Signal panel */
+    .hero-meta a { color: var(--muted); transition: color 0.2s ease; }
+    .hero-meta a:hover { color: var(--text); }
 
     .signal-panel {
       padding: 26px;
       border-radius: var(--radius-xl);
-      min-height: 450px;
+      min-height: 460px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -575,7 +462,7 @@
     .signal-label {
       color: var(--muted);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
@@ -587,7 +474,7 @@
       background: var(--copper-soft);
       color: #f0d5aa;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       letter-spacing: 0.08em;
     }
 
@@ -599,18 +486,8 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background:
-        conic-gradient(
-          from 210deg,
-          rgba(98, 230, 207, 0.9),
-          rgba(122, 167, 247, 0.35) 28%,
-          rgba(255, 255, 255, 0.06) 52%,
-          rgba(217, 164, 92, 0.75) 78%,
-          rgba(98, 230, 207, 0.9)
-        );
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.08) inset,
-        0 0 60px rgba(98, 230, 207, 0.1);
+      background: conic-gradient(from 210deg, rgba(98, 230, 207, 0.9), rgba(122, 167, 247, 0.35) 28%, rgba(255, 255, 255, 0.06) 52%, rgba(217, 164, 92, 0.75) 78%, rgba(98, 230, 207, 0.9));
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 0 60px rgba(98, 230, 207, 0.1);
     }
 
     .signal-ring::before {
@@ -630,11 +507,7 @@
       border: 1px dashed rgba(255, 255, 255, 0.12);
     }
 
-    .signal-center {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-    }
+    .signal-center { position: relative; z-index: 1; text-align: center; }
 
     .signal-center strong {
       display: block;
@@ -647,7 +520,7 @@
       display: block;
       margin-top: 3px;
       color: var(--muted);
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -668,7 +541,7 @@
     .stat strong {
       display: block;
       font-family: "Sora", sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       letter-spacing: -0.03em;
       color: #f2e8d8;
     }
@@ -677,43 +550,25 @@
       display: block;
       margin-top: 4px;
       color: var(--faint);
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       line-height: 1.35;
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
 
     @media (max-width: 980px) {
-      .hero {
-        grid-template-columns: 1fr;
-        min-height: auto;
-        padding-top: 142px;
-      }
-
-      .signal-panel {
-        min-height: auto;
-        max-width: 560px;
-      }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 142px; }
+      .signal-panel { min-height: auto; max-width: 560px; }
     }
 
     @media (max-width: 520px) {
-      .hero h1 {
-        font-size: clamp(3rem, 15vw, 4.6rem);
-      }
-
-      .stat-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .signal-ring {
-        width: 190px;
-      }
+      .hero h1 { font-size: clamp(3rem, 15vw, 4.6rem); }
+      .stat-grid { grid-template-columns: 1fr; }
+      .signal-ring { width: 190px; }
     }
 
-    /* ---------- Toolbelt ---------- */
-
-    .toolbelt {
-      margin-top: 10px;
+    .credentials {
+      margin-top: 8px;
       padding: 18px 22px;
       border-radius: 999px;
       display: flex;
@@ -722,11 +577,11 @@
       overflow: hidden;
     }
 
-    .toolbelt-label {
+    .credentials-label {
       flex: 0 0 auto;
       color: var(--faint);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
@@ -738,18 +593,16 @@
       animation: ticker 36s linear infinite;
     }
 
-    .toolbelt:hover .ticker {
-      animation-play-state: paused;
-    }
+    .credentials:hover .ticker { animation-play-state: paused; }
 
     .ticker span {
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       white-space: nowrap;
     }
 
     @media (max-width: 720px) {
-      .toolbelt {
+      .credentials {
         border-radius: var(--radius-md);
         padding: 16px;
         align-items: flex-start;
@@ -757,8 +610,6 @@
         gap: 10px;
       }
     }
-
-    /* ---------- Projects ---------- */
 
     .project-grid {
       display: grid;
@@ -792,7 +643,7 @@
       margin-bottom: 18px;
       color: var(--copper);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
@@ -800,12 +651,12 @@
     .project h3 {
       max-width: 620px;
       margin-bottom: 12px;
-      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
     }
 
     .project p {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.72;
     }
 
@@ -823,7 +674,7 @@
       background: rgba(255, 255, 255, 0.022);
       color: var(--text);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       line-height: 1.4;
     }
 
@@ -840,25 +691,20 @@
       border: 1px solid rgba(122, 167, 247, 0.14);
       background: var(--steel-soft);
       color: #b9d4ff;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
     }
 
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-top: 22px;
-      color: var(--text);
+    }
+
+    .project-actions .btn {
+      min-height: 40px;
+      padding: 0 15px;
       font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .project-link span {
-      transition: transform 0.2s ease;
-    }
-
-    .project-link:hover span {
-      transform: translateX(3px);
     }
 
     .project-side {
@@ -873,7 +719,7 @@
       margin-bottom: 12px;
       color: #f1e2c8;
       font-family: "Sora", sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .project-side ul {
@@ -888,7 +734,7 @@
       display: flex;
       gap: 9px;
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       line-height: 1.45;
     }
 
@@ -904,22 +750,11 @@
     }
 
     @media (max-width: 860px) {
-      .project-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .project.featured {
-        grid-column: span 1;
-        grid-template-columns: 1fr;
-      }
+      .project-grid { grid-template-columns: 1fr; }
+      .project.featured { grid-column: span 1; grid-template-columns: 1fr; }
     }
 
-    /* ---------- Experience ---------- */
-
-    .timeline {
-      display: grid;
-      gap: 14px;
-    }
+    .timeline { display: grid; gap: 14px; }
 
     .role {
       padding: 24px 26px;
@@ -932,7 +767,7 @@
     .role-meta {
       color: var(--faint);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       line-height: 1.6;
     }
 
@@ -943,15 +778,12 @@
       font-weight: 500;
     }
 
-    .role h3 {
-      margin-bottom: 4px;
-      font-size: 1.1rem;
-    }
+    .role h3 { margin-bottom: 4px; font-size: 1.08rem; }
 
     .role-company {
       margin-bottom: 14px;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .role ul {
@@ -966,7 +798,7 @@
       display: flex;
       gap: 10px;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       line-height: 1.55;
     }
 
@@ -982,13 +814,8 @@
     }
 
     @media (max-width: 720px) {
-      .role {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
+      .role { grid-template-columns: 1fr; gap: 14px; }
     }
-
-    /* ---------- Skills ---------- */
 
     .skill-grid {
       display: grid;
@@ -1001,34 +828,48 @@
       border-radius: var(--radius-md);
     }
 
-    .skill h3 {
-      margin-bottom: 14px;
-      font-size: 0.92rem;
-    }
+    .skill h3 { margin-bottom: 14px; font-size: 0.9rem; }
 
     .skill p {
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       line-height: 1.65;
     }
 
-    @media (max-width: 860px) {
-      .skill-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+    @media (max-width: 860px) { .skill-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .skill-grid { grid-template-columns: 1fr; } }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
     }
 
-    @media (max-width: 560px) {
-      .skill-grid {
-        grid-template-columns: 1fr;
-      }
+    .edu-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
     }
 
-    .cert-row {
+    .edu-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+
+    .edu-school {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    .edu-date {
+      color: var(--copper);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+    }
+
+    .cert-list {
       display: flex;
       flex-wrap: wrap;
       gap: 9px;
-      margin-top: 18px;
+      margin-top: 6px;
     }
 
     .cert {
@@ -1040,7 +881,7 @@
       font-size: 0.66rem;
     }
 
-    /* ---------- About ---------- */
+    @media (max-width: 760px) { .edu-grid { grid-template-columns: 1fr; } }
 
     .about-grid {
       display: grid;
@@ -1053,27 +894,30 @@
       border-radius: var(--radius-xl);
     }
 
-    .about-card h3 {
-      margin-bottom: 12px;
-    }
+    .about-card h3 { margin-bottom: 12px; }
 
     .about-card p {
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       line-height: 1.75;
     }
 
-    .about-card p + p {
-      margin-top: 12px;
+    .about-card p + p { margin-top: 12px; }
+
+    .clearance-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(98, 230, 207, 0.18);
+      background: rgba(98, 230, 207, 0.05);
+      color: #b8f5e9;
+      font-size: 0.7rem;
     }
 
-    @media (max-width: 760px) {
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ---------- Contact ---------- */
+    @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
 
     .contact {
       padding: 44px;
@@ -1084,20 +928,15 @@
       align-items: end;
     }
 
-    .contact h2 {
-      margin-bottom: 12px;
-    }
+    .contact h2 { margin-bottom: 12px; }
 
     .contact p {
-      max-width: 560px;
+      max-width: 540px;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
-    .contact-links {
-      display: grid;
-      gap: 10px;
-    }
+    .contact-links { display: grid; gap: 10px; }
 
     .contact-link {
       display: flex;
@@ -1108,7 +947,7 @@
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.075);
       background: rgba(255, 255, 255, 0.022);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -1120,7 +959,7 @@
     .contact-link span:first-child {
       color: var(--faint);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -1132,13 +971,8 @@
     }
 
     @media (max-width: 760px) {
-      .contact {
-        grid-template-columns: 1fr;
-        padding: 28px;
-      }
+      .contact { grid-template-columns: 1fr; padding: 28px; }
     }
-
-    /* ---------- Footer ---------- */
 
     .footer {
       display: flex;
@@ -1149,17 +983,9 @@
       font-size: 0.7rem;
     }
 
-    .footer a {
-      color: var(--muted);
-    }
+    .footer a { color: var(--muted); }
 
-    @media (max-width: 620px) {
-      .footer {
-        flex-direction: column;
-      }
-    }
-
-    /* ---------- Motion ---------- */
+    @media (max-width: 620px) { .footer { flex-direction: column; } }
 
     .reveal {
       opacity: 0;
@@ -1173,51 +999,30 @@
     }
 
     @keyframes drift {
-      from {
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-      to {
-        transform: translate3d(40px, -30px, 0) scale(1.08);
-      }
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(40px, -30px, 0) scale(1.08); }
     }
 
     @keyframes pulse {
-      0%, 100% {
-        opacity: 0.55;
-        transform: scale(0.9);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.1);
-      }
+      0%, 100% { opacity: 0.55; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.1); }
     }
 
     @keyframes ticker {
-      from {
-        transform: translateX(0);
-      }
-      to {
-        transform: translateX(-50%);
-      }
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+      html { scroll-behavior: auto; }
 
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
 
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -1243,23 +1048,21 @@
       <div class="nav-links">
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#education">Education</a>
         <a href="#about">About</a>
       </div>
 
-      <a class="nav-cta" href="mailto:tcojike@gmail.com">
-        Let’s talk
-      </a>
+      <a class="nav-cta" href="mailto:tcojike@gmail.com">Let’s talk</a>
     </nav>
   </header>
 
   <main class="page" id="top">
-    <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="status">
           <span class="status-dot" aria-hidden="true"></span>
-          Open to SOC, incident response, and digital forensics roles
+          Open to Security Operations roles and DoD Secret Clearance eligibility discussions
         </div>
 
         <h1 id="hero-title">
@@ -1268,18 +1071,22 @@
         </h1>
 
         <div class="hero-title">
-          <span>SOC Analyst</span>
+          <span>Security Operations</span>
           <span class="sep" aria-hidden="true"></span>
           <span>Digital Forensics</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span>Ethical Hacking</span>
           <span class="sep" aria-hidden="true"></span>
           <span>AI Safety Research</span>
         </div>
 
         <p class="hero-summary">
-          CySA+, Security+, and Splunk certified analyst with 7+ years in IT and
-          help desk. I protect sensitive data, investigate incidents, and build
-          practical security workflows. Currently completing an M.S. in Digital
-          Forensics and Cybersecurity at John Jay College.
+          Cybersecurity graduate student with hands-on experience in
+          <strong>digital forensics, network security, and incident response</strong>.
+          I have investigated data exfiltration, run a full-scope penetration test,
+          and led an independent HarmBench evaluation of 14 open-weight models.
+          Currently completing an M.S. in Digital Forensics and Cybersecurity at
+          John Jay College.
         </p>
 
         <div class="hero-actions">
@@ -1316,72 +1123,75 @@
 
         <div class="stat-grid">
           <div class="stat">
-            <strong>100%</strong>
-            <span>policy compliance</span>
+            <strong>100k+</strong>
+            <span>applications audited</span>
           </div>
           <div class="stat">
             <strong>40k+</strong>
             <span>AI responses evaluated</span>
           </div>
           <div class="stat">
-            <strong>3</strong>
-            <span>security certs</span>
+            <strong>30+</strong>
+            <span>pentest findings</span>
           </div>
         </div>
       </aside>
     </section>
 
-    <!-- TOOLBELT -->
-    <div class="toolbelt glass" aria-label="Tools and technologies">
-      <span class="toolbelt-label">Toolbelt</span>
+    <div class="credentials glass" aria-label="Certifications and tools">
+      <span class="credentials-label">Credentials</span>
       <div class="ticker" aria-hidden="true">
+        <span>CompTIA SecurityX</span>
+        <span>CompTIA CySA+</span>
+        <span>CompTIA Security+</span>
+        <span>CompTIA SecOT</span>
+        <span>Google Cybersecurity</span>
+        <span>Ethical Hacking</span>
+        <span>Google IT Professional</span>
         <span>Splunk</span>
         <span>Microsoft Defender</span>
         <span>Wireshark</span>
         <span>Nessus</span>
         <span>Nmap</span>
         <span>Burp Suite</span>
+        <span>Metasploit</span>
         <span>Kali Linux</span>
-        <span>Active Directory</span>
-        <span>Azure</span>
-        <span>AWS</span>
-        <span>PowerShell</span>
-        <span>Python</span>
+        <span>CompTIA SecurityX</span>
+        <span>CompTIA CySA+</span>
+        <span>CompTIA Security+</span>
+        <span>CompTIA SecOT</span>
+        <span>Google Cybersecurity</span>
+        <span>Ethical Hacking</span>
+        <span>Google IT Professional</span>
         <span>Splunk</span>
         <span>Microsoft Defender</span>
         <span>Wireshark</span>
         <span>Nessus</span>
         <span>Nmap</span>
         <span>Burp Suite</span>
+        <span>Metasploit</span>
         <span>Kali Linux</span>
-        <span>Active Directory</span>
-        <span>Azure</span>
-        <span>AWS</span>
-        <span>PowerShell</span>
-        <span>Python</span>
       </div>
     </div>
 
-    <!-- WORK -->
     <section id="work" aria-labelledby="work-title">
-      <p class="eyebrow">01 / Selected work</p>
+      <p class="eyebrow"><span class="num">01</span> Selected work</p>
       <h2 id="work-title">Evidence over claims.</h2>
       <p class="section-intro">
-        A mix of forensic investigation, network defense, and AI safety research.
-        Each project includes the metric, method, and artifact that mattered.
+        Five projects that show how I investigate, exploit, harden, and document.
+        Each one includes the method, the artifact, and the outcome that mattered.
       </p>
 
       <div class="project-grid">
         <article class="project featured glass reveal">
           <div>
-            <div class="project-kicker">AI safety research / independent</div>
-            <h3>HarmBench evaluation of system prompts in locally hosted LLMs</h3>
+            <div class="project-kicker">Faculty-mentored research / John Jay College</div>
+            <h3>System prompts as a safety control for locally hosted LLMs</h3>
             <p>
-              Evaluated 14 open-weight models, 4B to 9B parameters, on the
-              320-behavior HarmBench text test set under no system prompt, vendor
-              default, and a conservative defensive prompt. Measured both attack
-              success and benign over-refusal, then scored reasoning traces
-              separately.
+              A HarmBench evaluation of 14 open-weight models, 4B to 9B
+              parameters, under no system prompt, vendor default, and a frozen
+              conservative defensive prompt. Measured harmful compliance and
+              benign over-refusal, then scored reasoning traces separately.
             </p>
 
             <div class="project-metrics">
@@ -1398,15 +1208,20 @@
               <span class="tag">AI Safety</span>
             </div>
 
-            <a class="project-link" href="https://github.com/tcojike" target="_blank" rel="noreferrer">
-              View GitHub profile <span aria-hidden="true">→</span>
-            </a>
+            <div class="project-actions">
+              <a class="btn btn-primary" href="HarmBench_SystemPrompt.pdf" download>
+                Download paper (PDF)
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/tcojike" target="_blank" rel="noreferrer">
+                View GitHub profile <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
 
           <aside class="project-side">
             <strong>What made it useful</strong>
             <ul>
-              <li>Paired safety and over-refusal metrics instead of reporting only attack success.</li>
+              <li>Paired safety and over-refusal metrics instead of reporting attack success alone.</li>
               <li>Frozen prompt and checksum before any results existed.</li>
               <li>Separate scoring for reasoning traces and truncated outputs.</li>
               <li>Reproducible pipeline with per-response labels and result files.</li>
@@ -1415,59 +1230,97 @@
         </article>
 
         <article class="project glass reveal">
-          <div class="project-kicker">Digital forensics / John Jay College</div>
+          <div class="project-kicker">Digital forensics / M57.biz, Inc.</div>
           <h3>Corporate data exfiltration investigation</h3>
           <p>
-            Reconstructed the timeline of unauthorized access in a simulated data
-            exfiltration incident by analyzing disk and network artifacts. Delivered
-            an escalation-ready report for legal review with chain of custody,
-            acquisition steps, and findings.
+            Investigated a simulated corporate data-exfiltration incident by
+            analyzing disk and network artifacts. Documented chain of custody and
+            delivered a formal forensic report suitable for escalation.
           </p>
 
           <div class="project-metrics">
             <div class="metric">Timeline reconstruction</div>
-            <div class="metric">Legal-ready report</div>
+            <div class="metric">Formal forensic report</div>
           </div>
 
           <div class="tags">
             <span class="tag">Disk artifacts</span>
             <span class="tag">Network artifacts</span>
             <span class="tag">Chain of custody</span>
-            <span class="tag">Evidence handling</span>
+            <span class="tag">Autopsy</span>
+          </div>
+
+          <div class="project-actions">
+            <a class="btn btn-primary" href="M57_01_Forensic_Report.pdf" download>
+              Download forensic report (PDF)
+            </a>
           </div>
         </article>
 
         <article class="project glass reveal">
-          <div class="project-kicker">Network security / Monroe College</div>
-          <h3>Controlled network penetration test and remediation</h3>
+          <div class="project-kicker">Ethical hacking / Monroe College</div>
+          <h3>PPN Financial full-scope penetration test</h3>
           <p>
-            Remediated vulnerabilities found during penetration testing of a
-            controlled network by implementing layered security controls. Focused on
-            practical fixes that reduced exposure without breaking service.
+            A full-scope authorized penetration test of PPN Financial's
+            infrastructure as ETCO Solutions, covering external, internal, social
+            engineering, web application, network, wireless, and password
+            compromise testing. Delivered a client-ready proposal and technical
+            report with prioritized remediation aligned to OSSTMM, OWASP, and NIST.
           </p>
 
           <div class="project-metrics">
-            <div class="metric">Layered controls</div>
-            <div class="metric">Vulnerability remediation</div>
+            <div class="metric">3-week onsite engagement</div>
+            <div class="metric">7 test domains</div>
+            <div class="metric">30+ additional findings</div>
           </div>
 
           <div class="tags">
-            <span class="tag">Nessus</span>
             <span class="tag">Nmap</span>
-            <span class="tag">Metasploit</span>
+            <span class="tag">OpenVAS</span>
             <span class="tag">Burp Suite</span>
+            <span class="tag">Metasploit</span>
+            <span class="tag">Hashcat</span>
+            <span class="tag">John the Ripper</span>
+            <span class="tag">SET</span>
+          </div>
+
+          <div class="project-actions">
+            <a class="btn btn-primary" href="Ethical_Hacking_Project_Final_Submission.pdf" download>
+              Download pentest report (PDF)
+            </a>
+          </div>
+        </article>
+
+        <article class="project glass reveal">
+          <div class="project-kicker">Systems engineering</div>
+          <h3>Windows 7 and Office 2016 migration</h3>
+          <p>
+            Planned and executed a migration from Windows 7 to Windows 11 and
+            Office 2016 to Microsoft 365. Kept users productive while moving them
+            onto a supported, patched platform.
+          </p>
+
+          <div class="project-metrics">
+            <div class="metric">OS migration</div>
+            <div class="metric">Microsoft 365 rollout</div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">Windows 11</span>
+            <span class="tag">Microsoft 365</span>
+            <span class="tag">Planning</span>
+            <span class="tag">User support</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
     <section id="experience" aria-labelledby="experience-title">
-      <p class="eyebrow">02 / Experience</p>
+      <p class="eyebrow"><span class="num">02</span> Experience</p>
       <h2 id="experience-title">Security work, not just security study.</h2>
       <p class="section-intro">
-        Government, healthcare IT, and help desk experience with measurable
-        outcomes in compliance, operations, and customer service.
+        Government compliance, healthcare IT, and help desk experience with
+        measurable outcomes in fraud prevention, uptime, and service quality.
       </p>
 
       <div class="timeline">
@@ -1480,9 +1333,9 @@
             <h3>Benefits Opportunity Specialist</h3>
             <p class="role-company">NYC Human Resources Administration, Department of Social Services</p>
             <ul>
-              <li>Resolved 90% of client eligibility barriers across cash assistance, food stamp, and rental support programs by applying complex regulatory guidelines.</li>
-              <li>Sustained a 98% on-time processing rate and 100% policy compliance for 2+ years on a high-volume caseload.</li>
-              <li>Protected applicant PII for 2+ years in the S.A.V.E. system by following government information-handling, confidentiality, and access-control protocols.</li>
+              <li>Strengthened fraud-prevention and regulatory compliance controls across 100,000+ applications by auditing enrollment and recertification records against S.A.V.E. system data and federal and state eligibility standards.</li>
+              <li>Delivered a 98% on-time processing rate across a high-volume caseload by prioritizing time-sensitive compliance deadlines and streamlining recertification workflows.</li>
+              <li>Resolved eligibility and employment barriers at a 90% success rate by analyzing root causes across complex cash assistance, SNAP, and housing-support cases.</li>
             </ul>
           </div>
         </article>
@@ -1496,9 +1349,9 @@
             <h3>Junior Network Engineer Intern</h3>
             <p class="role-company">RAIN Total Care</p>
             <ul>
-              <li>Resolved 95% of helpdesk issues within SLA by implementing a new ticketing system.</li>
-              <li>Cut system downtime 20% by establishing a proactive maintenance schedule and running routine diagnostics.</li>
-              <li>Improved IT asset tracking accuracy 30% by implementing an inventory management system.</li>
+              <li>Improved issue-resolution rate to 95% within SLA by deploying a new helpdesk ticketing system and performing routine diagnostics on network equipment.</li>
+              <li>Cut system downtime by 20% by designing and executing a proactive maintenance schedule for network and endpoint infrastructure.</li>
+              <li>Increased asset-tracking accuracy by 30% by implementing an IT inventory management system that improved endpoint visibility across the environment.</li>
             </ul>
           </div>
         </article>
@@ -1512,8 +1365,10 @@
             <h3>IT Support Specialist</h3>
             <p class="role-company">Pizzle Venture</p>
             <ul>
-              <li>Secured access for 200+ users with minimal downtime by administering Windows Server and Active Directory.</li>
-              <li>Reduced system vulnerabilities 50% and achieved 100% IT regulatory compliance by implementing daily maintenance protocols and partnering with government agencies.</li>
+              <li>Reduced system vulnerabilities by 50% and increased reliability by administering daily maintenance and patch-management routines across 150+ endpoints.</li>
+              <li>Achieved 100% IT regulatory compliance by collaborating with government agencies on security audits and standards adherence.</li>
+              <li>Streamlined Active Directory and Windows Server administration for 200+ users, minimizing downtime through proactive account and access management.</li>
+              <li>Cut support ticket volume by 25% by developing and delivering end-user security awareness and technical training sessions.</li>
             </ul>
           </div>
         </article>
@@ -1527,89 +1382,114 @@
             <h3>Help Desk Manager</h3>
             <p class="role-company">My Best Communication</p>
             <ul>
-              <li>Improved response time 25% and raised customer satisfaction to 95% by leading a team of 10 help desk professionals.</li>
-              <li>Cut vendor issue resolution time 40% and raised service efficiency 20% by managing vendor SLAs and implementing ITIL best practices.</li>
+              <li>Improved incident response time by 25% and customer satisfaction to 95% by leading and coaching a 10-person help desk team.</li>
+              <li>Increased service efficiency by 20% by implementing ITIL-aligned incident and problem management practices.</li>
+              <li>Reduced vendor-related resolution time by 40% by establishing and enforcing formal SLAs with 12+ third-party vendors.</li>
             </ul>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills" aria-labelledby="skills-title">
-      <p class="eyebrow">03 / Capabilities</p>
-      <h2 id="skills-title">The stack behind the work.</h2>
+    <section id="capabilities" aria-labelledby="capabilities-title">
+      <p class="eyebrow"><span class="num">03</span> Capabilities</p>
+      <h2 id="capabilities-title">The stack behind the work.</h2>
       <p class="section-intro">
-        Tools I use for detection, investigation, hardening, and documentation.
+        Tools and controls I use for detection, investigation, exploitation,
+        hardening, and documentation across on-prem and cloud environments.
       </p>
 
       <div class="skill-grid">
         <article class="skill glass reveal">
-          <h3>SOC and incident response</h3>
-          <p>Splunk SIEM, Microsoft Defender EDR, IDS/IPS, Wireshark, log analysis, incident response, forensic analysis.</p>
+          <h3>Network engineering</h3>
+          <p>TCP/IP, routing and switching, wireless networking, network design and implementation, subnetting and VLANs, network monitoring and optimization.</p>
         </article>
 
         <article class="skill glass reveal">
-          <h3>Vulnerability and penetration testing</h3>
-          <p>Tenable Nessus, Nmap, Metasploit, Burp Suite, Kali Linux, remediation validation.</p>
+          <h3>Offensive security</h3>
+          <p>Penetration testing, vulnerability assessments, SQL injection and XSS testing, password cracking, social engineering, privilege escalation, VLAN hopping.</p>
         </article>
 
         <article class="skill glass reveal">
-          <h3>Endpoint, identity, and OS</h3>
-          <p>Microsoft Defender, Microsoft Intune, Active Directory, Windows Server, Windows, Linux.</p>
+          <h3>Security operations</h3>
+          <p>Security policies and procedures, risk assessment, security auditing, forensic analysis, disaster recovery planning, COOP, information assurance.</p>
         </article>
 
         <article class="skill glass reveal">
-          <h3>Compliance and risk</h3>
-          <p>NIST 800 Series, FISMA, FIPS 199, ISO/IEC standards, risk assessment, disaster recovery and COOP planning.</p>
+          <h3>Cloud and scripting</h3>
+          <p>Windows Server, Active Directory, Azure, AWS, Bash, Perl, PowerShell.</p>
         </article>
 
         <article class="skill glass reveal">
-          <h3>Networking and cloud</h3>
-          <p>TCP/IP, VLANs, firewalls, LAN/WAN, SSL/TLS, IPsec, Azure, AWS.</p>
+          <h3>Systems and technologies</h3>
+          <p>Firewalls, IDS/IPS, SSL/TLS, IPsec, Microsoft 365, Wireshark, Nmap, Kali Linux, Burp Suite, Metasploit, VMware, Splunk, Unix servers.</p>
         </article>
 
         <article class="skill glass reveal">
-          <h3>Scripting and automation</h3>
-          <p>PowerShell, Bash, Python, workflow documentation, repeatable evidence handling.</p>
+          <h3>Compliance</h3>
+          <p>NIST 800 Series, FIPS 199, FISMA, ISO/IEC standards, OMB memoranda, OSSTMM, OWASP.</p>
         </article>
-      </div>
-
-      <div class="cert-row" aria-label="Certifications">
-        <span class="cert">CompTIA CySA+</span>
-        <span class="cert">CompTIA Security+</span>
-        <span class="cert">Splunk Certified User</span>
-        <span class="cert">CompTIA SecurityX</span>
-        <span class="cert">CompTIA CSAP</span>
-        <span class="cert">Google Cybersecurity Certificate</span>
-        <span class="cert">Google IT Support</span>
-        <span class="cert">Ethical Hacking Certificate</span>
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <section id="education" aria-labelledby="education-title">
+      <p class="eyebrow"><span class="num">04</span> Education and certifications</p>
+      <h2 id="education-title">Formal training, applied practice.</h2>
+
+      <div class="edu-grid">
+        <div>
+          <article class="edu-card glass reveal">
+            <h3>Master of Science in Digital Forensics and Cybersecurity</h3>
+            <p class="edu-school">John Jay College of Criminal Justice, New York, NY</p>
+            <span class="edu-date">Expected May 2027</span>
+          </article>
+
+          <article class="edu-card glass reveal" style="margin-top: 18px;">
+            <h3>Bachelor of Science in Computer Networks and Cybersecurity</h3>
+            <p class="edu-school">Monroe College, Bronx, NY</p>
+            <span class="edu-date">December 2023</span>
+          </article>
+        </div>
+
+        <article class="edu-card glass reveal">
+          <h3>Certifications</h3>
+          <p class="edu-school">Active and earned credentials</p>
+          <div class="cert-list">
+            <span class="cert">CompTIA SecurityX</span>
+            <span class="cert">CompTIA CySA+</span>
+            <span class="cert">CompTIA Security+</span>
+            <span class="cert">CompTIA SecOT</span>
+            <span class="cert">CompTIA SecOT Beta</span>
+            <span class="cert">Google Cybersecurity</span>
+            <span class="cert">Ethical Hacking (Skillforall)</span>
+            <span class="cert">Google IT Professional</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="about" aria-labelledby="about-title">
-      <p class="eyebrow">04 / About</p>
+      <p class="eyebrow"><span class="num">05</span> About</p>
       <h2 id="about-title">Calm under pressure. Careful with evidence.</h2>
 
       <div class="about-grid">
         <article class="about-card glass reveal">
           <h3>Security plus public service</h3>
           <p>
-            I have spent the last two years protecting applicant PII in a
-            government environment while handling a high-volume caseload. That work
-            taught me to follow policy, document decisions, and stay calm when
-            someone needs help quickly.
+            I have spent the last two years protecting applicant data and enforcing
+            federal and state eligibility standards in a government environment.
+            That work taught me to follow policy, document decisions, and stay
+            calm when someone needs help quickly.
           </p>
           <p>
             Before that, I worked in IT support and network operations, where I
-            learned to measure outcomes: downtime, resolution time, asset accuracy,
-            and compliance.
+            learned to measure outcomes: downtime, resolution time, asset
+            accuracy, and compliance.
           </p>
         </article>
 
         <article class="about-card glass reveal">
-          <h3>Forensics and AI safety</h3>
+          <h3>Forensics, exploitation, and AI safety</h3>
           <p>
             I am completing an M.S. in Digital Forensics and Cybersecurity at John
             Jay College. My current work includes evidence handling, incident
@@ -1617,22 +1497,22 @@
             locally hosted open-weight models.
           </p>
           <p>
-            I am based in Bronx, NY and open to SOC Analyst, Incident Response, and
-            Digital Forensics roles.
+            I am based in Bronx, NY and open to Security Operations, Incident
+            Response, and Digital Forensics roles.
           </p>
+          <span class="clearance-note">Open to discussing DoD Secret Clearance eligibility</span>
         </article>
       </div>
     </section>
 
-    <!-- CONTACT -->
     <section id="contact" aria-labelledby="contact-title">
       <div class="contact glass reveal">
         <div>
-          <p class="eyebrow">05 / Contact</p>
-          <h2 id="contact-title">Need someone who can investigate, document, and ship?</h2>
+          <p class="eyebrow"><span class="num">06</span> Contact</p>
+          <h2 id="contact-title">Need someone who can investigate, exploit, document, and ship?</h2>
           <p>
-            I am available for SOC Analyst, Incident Response, and Digital Forensics
-            opportunities. Email is the fastest way to reach me.
+            I am available for Security Operations, Incident Response, and Digital
+            Forensics opportunities. Email is the fastest way to reach me.
           </p>
         </div>
 
